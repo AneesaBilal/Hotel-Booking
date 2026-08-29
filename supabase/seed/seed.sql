@@ -1,0 +1,2 @@
+-- Optional seed for Supabase (demo data)
+-- See src/data/seed.ts for the canonical demo dataset.

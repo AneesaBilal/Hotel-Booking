@@ -1,0 +1,13 @@
+Commercial Template License — HotelPro
+
+Copyright (c) 2026 HotelPro.
+
+This template is licensed to the purchaser for use in one (1) end product.
+Redistribution of the source code as a template, or resale as a competing
+template, is prohibited.
+
+Third-party libraries (React, Tailwind, Lucide, Recharts, i18next, idb, Zod)
+are used under their respective open-source licenses.
+
+Demo imagery is sourced from Unsplash and is subject to the Unsplash License.
+Replace with your own licensed assets before commercial distribution.

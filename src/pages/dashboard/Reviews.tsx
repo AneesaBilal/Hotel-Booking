@@ -1,0 +1,34 @@
+import { useEffect, useState } from 'react';
+import { Card } from '../../components/ui/Card';
+import { Stars } from '../../components/ui/Stars';
+import { useAuth } from '../../contexts/AuthContext';
+import { dataProvider } from '../../lib/dataProvider';
+import type { Review, Hotel } from '../../types';
+
+export default function Reviews() {
+  const { user } = useAuth();
+  const [items, setItems] = useState<(Review & { hotel?: Hotel })[]>([]);
+  useEffect(() => {
+    if (!user) return;
+    (async () => {
+      const rs = await dataProvider.reviews.listByUser(user.id);
+      const withH = await Promise.all(rs.map(async r => ({ ...r, hotel: await dataProvider.hotels.getById(r.hotelId) })));
+      setItems(withH);
+    })();
+  }, [user]);
+  return (
+    <div className="space-y-4">
+      <h1 className="font-display text-2xl font-bold">My reviews</h1>
+      {items.length === 0 ? <Card className="p-10 text-center text-slate-500">No reviews yet.</Card> : items.map(r => (
+        <Card key={r.id} className="p-5">
+          <div className="flex items-center justify-between">
+            <div className="font-semibold">{r.hotel?.name}</div>
+            <Stars value={r.rating} />
+          </div>
+          <p className="text-slate-700 mt-2">{r.comment}</p>
+          <div className="text-xs text-slate-500 mt-2">{r.createdAt.slice(0,10)}</div>
+        </Card>
+      ))}
+    </div>
+  );
+}

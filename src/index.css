@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #0f172a;
+  background: #ffffff;
+}
+.font-display { font-family: 'Playfair Display', serif; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* RTL support */
+[dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid #0c86ea;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Skeleton pulse */
+@keyframes pulse-soft { 0%,100%{opacity:1} 50%{opacity:.5} }
+.skeleton { background: linear-gradient(90deg,#eef2f7 0%,#e2e8f0 50%,#eef2f7 100%); background-size: 200% 100%; animation: pulse-soft 1.4s ease-in-out infinite; }
